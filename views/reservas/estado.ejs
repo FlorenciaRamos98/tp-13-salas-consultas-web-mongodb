@@ -1,0 +1,33 @@
+<section>
+    <h2>Cambiar estado de la reserva</h2>
+
+    <p>Reserva #<%= id %></p>
+
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/reservas/<%= id %>/estado" method="POST">
+        <label for="estado">Estado de la reserva:</label>
+
+        <select id="estado" name="estado" required>
+            <option
+                value="pendiente"
+                <%= valores.estado === "pendiente" ? "selected" : "" %>
+            >
+                Pendiente
+            </option>
+
+            <option
+                value="confirmada"
+                <%= valores.estado === "confirmada" ? "selected" : "" %>
+            >
+                Confirmada
+            </option>
+        </select>
+
+        <button type="submit">Guardar estado</button>
+    </form>
+
+    <a href="/reservas/<%= id %>">Cancelar</a>
+</section>
